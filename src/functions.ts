@@ -12,7 +12,9 @@ export const startKeyStream = (
     // Enhanced behavior for accumulated typing: allow SAN chars, handle backspace/clear.
     if (accumulate && !displayCode) {
       // Allow only SAN-relevant characters when accumulating
-      const allowedPattern = /^[KQRBNkqrbnabcdefghABCDEFGH12345678xX=+\#Oo0-]$/
+      const allowedPattern = (labelElement.textContent || '').length === 0
+        ? /^[KQRBNkqrbnabcdefghABCDEFGHOo0]$/
+        : /^[KQRBNkqrbnabcdefghABCDEFGH12345678xX=+\#Oo0-]$/
 
       if (value === 'Backspace') {
         e.preventDefault()
